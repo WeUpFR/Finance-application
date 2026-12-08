@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doubloon Bay</title>
+<meta name="description" content="Doubloon Bay is an online card game for 2 to 5 players. Claim islands, charge tolls and raid your rivals. First to hold three complete chains wins.">
+<meta name="theme-color" content="#0b2733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b2733'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23c9973f'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%232b1d05' stroke-opacity='.45' stroke-width='2'/%3E%3Cpath d='M32 14l5 13 13 5-13 5-5 13-5-13-13-5 13-5z' fill='%232b1d05'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fell-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sea" aria-hidden="true"></div>
+
+<!-- Front door: pick a name, then start or join a table -->
+<main id="landing" class="screen">
+  <div class="hero">
+    <p class="eyebrow">A card game for 2 to 5 players</p>
+    <h1>Doubloon Bay</h1>
+    <p class="lede">Claim islands, charge tolls and raid your rivals. The first captain to hold three complete chains rules the bay.</p>
+    <form id="enter" autocomplete="off">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" maxlength="14" placeholder="Captain…" autocomplete="nickname" required>
+      </div>
+      <div class="field" id="codeField" hidden>
+        <label for="code">Table code</label>
+        <input id="code" name="code" maxlength="4" placeholder="ABCD" autocapitalize="characters" spellcheck="false">
+      </div>
+      <p id="landingNote" class="note" role="status"></p>
+      <div class="buttons" id="enterButtons"></div>
+    </form>
+    <button class="link" type="button" data-act="rules">How to play</button>
+  </div>
+  <div class="fan" id="heroFan" aria-hidden="true"></div>
+</main>
+
+<!-- Waiting room -->
+<main id="lobby" class="screen" hidden>
+  <div class="panel lobby">
+    <p class="eyebrow">Your table</p>
+    <h2 class="code" id="lobbyCode"></h2>
+    <p class="lede small">Send this link to everyone who is playing. They open it, type a name, and they are in.</p>
+    <div class="invite">
+      <input id="inviteLink" readonly aria-label="Invite link">
+      <button class="btn" type="button" data-act="copy">Copy link</button>
+    </div>
+    <ul id="seats" class="seats"></ul>
+    <div class="buttons" id="lobbyButtons"></div>
+    <div class="links">
+      <button class="link" type="button" data-act="rules">How to play</button>
+      <button class="link" type="button" data-act="leave">Leave table</button>
+    </div>
+  </div>
+</main>
+
+<!-- The table -->
+<main id="game" class="screen" hidden>
+  <header class="topbar">
+    <span class="wordmark">Doubloon Bay</span>
+    <span class="roomtag">Table <b id="roomCode"></b></span>
+    <span class="spacer"></span>
+    <button class="chip" type="button" data-act="say" id="btnSay">Say</button>
+    <button class="chip" type="button" data-act="log">Log</button>
+    <button class="chip" type="button" data-act="rules">Rules</button>
+    <button class="chip" type="button" data-act="sound" id="btnSound">Sound on</button>
+    <div class="pop" id="sayPop" hidden></div>
+  </header>
+
+  <div class="board">
+    <div class="rivals" id="rivals"></div>
+    <div class="center">
+      <div class="piles">
+        <div class="pile" id="deck"></div>
+        <div class="pile" id="discard"></div>
+      </div>
+      <div class="statusbox">
+        <div class="status" id="status" role="status"></div>
+        <ol class="minilog" id="minilog"></ol>
+      </div>
+    </div>
+    <div class="mine">
+      <section class="mytable">
+        <header><span class="pname">Your islands</span><span class="pips" id="myPips"></span><div class="bubble" id="myBubble"></div></header>
+        <div class="groups" id="myTable"></div>
+      </section>
+      <section class="myhold">
+        <header><span class="pname">Your hold</span><b id="myHoldTotal" class="total">0</b></header>
+        <div class="hcards" id="myHold"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="tray" id="tray"></div>
+  <div class="hand" id="hand"></div>
+</main>
+
+<div id="banner" class="banner" aria-live="polite"></div>
+<div id="fx"></div>
+<div id="sheet" class="sheet"></div>
+<div id="over" class="over" hidden></div>
+<div id="zoom" class="zoom" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="offline" class="offline" hidden>Reconnecting…</div>
+<canvas id="confetti"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
